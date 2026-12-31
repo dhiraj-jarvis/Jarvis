@@ -27,84 +27,6 @@ button,select{background:#001a1a;color:#0ff;border:2px solid #0ff;padding:10px 1
 <button id="nameBtn">✏️ Apna Naam Badlo</button>
 <script>
 let naam=localStorage.getItem('naam')||'Dhiraj';
-let voices=[
- {pitch:1.4,rate:1},
- {pitch:1.15,rate:0.95},
- {pitch:1.7,rate:1.05},
- {pitch:0.7,rate:0.95},
- {pitch:0.95,rate:1}
-];
-let sel=document.getElementById('voice');
-sel.value=localStorage.getItem('voice')||'3';
-let t=document.getElementById('text');
-function dikhao(){document.getElementById('hello').innerText='Hello '+naam+' sir';t.innerText='Hello '+naam+' sir, main taiyaar hu'}
-function bolo(s){
- t.innerText=s;speechSynthesis.cancel();
- let u=new SpeechSynthesisUtterance(s);u.lang='hi-IN';
- let v=voices[sel.value];u.pitch=v.pitch;u.rate=v.rate;
- let list=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('hi')||x.lang.startsWith('en-IN'));
- if(list.length)u.voice=list[sel.value%list.length];
- speechSynthesis.speak(u);
-}
-sel.onchange=()=>{localStorage.setItem('voice',sel.value);bolo('Hello '+naam+' sir, main hu '+sel.options[sel.selectedIndex].text)};
-document.getElementById('nameBtn').onclick=()=>{
- let n=prompt('Apna naam likho',naam);
- if(n){naam=n;localStorage.setItem('naam',n);dikhao();bolo('Theek hai, ab main aapko '+naam+' sir bulaunga')}
-}
-function samjho(c){
- c=c.toLowerCase();
- if(c.includes('time')||c.includes('samay')) bolo(naam+' sir, abhi samay hai '+new Date().toLocaleTimeString('hi-IN'));
- else if(c.includes('date')||c.includes('tarikh')) bolo('Aaj hai '+new Date().toLocaleDateString('hi-IN'));
- else if(c.includes('youtube')){bolo('YouTube khol raha hu');open('https://youtube.com')}
- else if(c.includes('google')){bolo('Google khol raha hu');open('https://google.com')}
- else if(c.includes('whatsapp')){bolo('WhatsApp khol raha hu');open('https://wa.me')}
- else if(c.includes('hello')||c.includes('namaste')) bolo('Namaste '+naam+' sir, bataiye kya karna hai');
- else if(c.includes('mera naam')) bolo('Aapka naam '+naam+' hai sir');
- else if(c.includes('tumhara naam')||c.includes('tera naam')) bolo('Mera naam Jarvis hai, mujhe Dhiraj sir ne banaya hai');
- else if(c.includes('joke')||c.includes('chutkula')) bolo('Teacher ne kaha homework kyu nahi kiya, student bola sir light chali gayi thi');
- else bolo('Aapne kaha '+c+'. Ye kaam main abhi seekh raha hu '+naam+' sir');
-}
-document.getElementById('btn').onclick=()=>{
- let R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){bolo('Chrome browser me kholo sir');return}
- let r=new R();r.lang='hi-IN';t.innerText='Sun raha hu...';
- r.onresult=e=>samjho(e.results[0][0].transcript);
- r.onerror=()=>bolo('Sunai nahi diya, phir bolo');
- r.start();
-}
-speechSynthesis.getVoices();dikhao();
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jarvis</title>
-<style>
-body{background:#000;color:#0ff;font-family:sans-serif;text-align:center;padding:20px}
-#btn{width:180px;height:180px;border-radius:50%;border:4px solid #0ff;background:#001a1a;color:#0ff;font-size:22px;margin:25px;box-shadow:0 0 40px #0ff}
-button,select{background:#001a1a;color:#0ff;border:2px solid #0ff;padding:10px 15px;border-radius:20px;font-size:16px;margin:5px}
-#text{font-size:20px;min-height:70px}
-</style>
-</head>
-<body>
-<h1>🤖 JARVIS</h1>
-<p id="hello"></p>
-<select id="voice">
-<option value="0">👧 Girl 1 - Priya</option>
-<option value="1">👧 Girl 2 - Ananya</option>
-<option value="2">👧 Girl 3 - Sneha</option>
-<option value="3">👦 Boy 1 - Jarvis</option>
-<option value="4">👦 Boy 2 - Rahul</option>
-</select>
-<br>
-<button id="btn">🎤 BOLO</button>
-<div id="text"></div>
-<button id="nameBtn">✏️ Apna Naam Badlo</button>
-<script>
-let naam=localStorage.getItem('naam')||'Dhiraj';
 let voices=[{pitch:1.4,rate:1},{pitch:1.15,rate:0.95},{pitch:1.7,rate:1.05},{pitch:0.7,rate:0.95},{pitch:0.95,rate:1}];
 let sel=document.getElementById('voice');
 sel.value=localStorage.getItem('voice')||'3';
@@ -137,7 +59,6 @@ function samjho(c){
  else if(hai(c,'joke','चुटकुला','जोक')) bolo('Teacher ne kaha homework kyu nahi kiya, student bola sir light chali gayi thi');
  else if(hai(c,'kaise ho','कैसे हो')) bolo('Main badhiya hu '+naam+' sir, aap bataiye');
  else bolo('Sorry '+naam+' sir, ye samajh nahi aaya, kuch aur bolo');
-}
 document.getElementById('btn').onclick=()=>{
  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!R){bolo('Chrome browser me kholo sir');return}
