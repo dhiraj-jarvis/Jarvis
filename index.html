@@ -52,7 +52,23 @@ function samjho(c){
     bolo('Mera naam Jarvis hai');
   }else if(c.indexOf('कैसे हो')>=0){
     bolo('Main badhiya hu Dhiraj sir');
-  }else{
+ }else if(c.indexOf('गूगल')>=0||c.indexOf('google')>=0){
+  bolo('Google khol raha hu');window.open('https://google.com');
+}else if(c.indexOf('व्हाट्सएप')>=0||c.indexOf('whatsapp')>=0){
+  bolo('WhatsApp khol raha hu');window.open('https://wa.me');
+}else if(c.indexOf('चुटकुला')>=0||c.indexOf('जोक')>=0){
+  bolo('Teacher: homework kyu nahi kiya? Student: sir, light chali gayi thi');
+}else if(c.indexOf('शुक्रिया')>=0||c.indexOf('धन्यवाद')>=0||c.indexOf('thank')>=0){
+  bolo('Koi baat nahi Dhiraj sir, ye to mera kaam hai');
+}else if(c.indexOf('किसने बनाया')>=0||c.indexOf('कौन बनाया')>=0){
+  bolo('Mujhe Dhiraj sir ne banaya hai, woh mere boss hain');
+}else if(c.indexOf('गाना')>=0||c.indexOf('म्यूजिक')>=0){
+  bolo('Gaana khol raha hu');window.open('https://youtube.com/results?search_query=hindi+gaana');
+}else if(c.indexOf('बाय')>=0||c.indexOf('अलविदा')>=0){
+  bolo('Alvida Dhiraj sir, phir milenge');
+}else if(c.indexOf('खाना खाया')>=0){
+  bolo('Main to bijli khata hu sir, aapne khaya kya');
+  } }else{
     bolo('Sorry Dhiraj sir, ye samajh nahi aaya');
   }
 }
