@@ -6,68 +6,66 @@
 <title>Jarvis</title>
 <style>
 body{background:#000;color:#0ff;font-family:sans-serif;text-align:center;padding:20px}
-#btn{width:180px;height:180px;border-radius:50%;border:4px solid #0ff;background:#001a1a;color:#0ff;font-size:22px;margin:25px;box-shadow:0 0 40px #0ff}
-button,select{background:#001a1a;color:#0ff;border:2px solid #0ff;padding:10px 15px;border-radius:20px;font-size:16px;margin:5px}
-#text{font-size:20px;min-height:70px}
+#btn{width:180px;height:180px;border-radius:50%;border:4px solid #0ff;background:#001a1a;color:#0ff;font-size:22px;margin:25px}
+select{background:#001a1a;color:#0ff;border:2px solid #0ff;padding:10px;border-radius:20px;font-size:16px}
+#text{font-size:20px}
 </style>
 </head>
 <body>
-<h1>🤖 JARVIS</h1>
-<p id="hello"></p>
+<h1>JARVIS</h1>
+<p>Hello Dhiraj sir</p>
 <select id="voice">
-<option value="0">👧 Girl 1 - Priya</option>
-<option value="1">👧 Girl 2 - Ananya</option>
-<option value="2">👧 Girl 3 - Sneha</option>
-<option value="3">👦 Boy 1 - Jarvis</option>
-<option value="4">👦 Boy 2 - Rahul</option>
+<option value="1.4">Girl 1 - Priya</option>
+<option value="1.15">Girl 2 - Ananya</option>
+<option value="1.7">Girl 3 - Sneha</option>
+<option value="0.7" selected>Boy 1 - Jarvis</option>
+<option value="0.95">Boy 2 - Rahul</option>
 </select>
 <br>
-<button id="btn">🎤 BOLO</button>
-<div id="text"></div>
-<button id="nameBtn">✏️ Apna Naam Badlo</button>
+<button id="btn">BOLO</button>
+<div id="text">Main taiyaar hu</div>
 <script>
-let naam=localStorage.getItem('naam')||'Dhiraj';
-let voices=[{pitch:1.4,rate:1},{pitch:1.15,rate:0.95},{pitch:1.7,rate:1.05},{pitch:0.7,rate:0.95},{pitch:0.95,rate:1}];
-let sel=document.getElementById('voice');
-sel.value=localStorage.getItem('voice')||'3';
-let t=document.getElementById('text');
-function hai(c,...shabd){return shabd.some(s=>c.includes(s))}
-function dikhao(){document.getElementById('hello').innerText='Hello '+naam+' sir';t.innerText='Hello '+naam+' sir, main taiyaar hu'}
+var t=document.getElementById('text');
+var sel=document.getElementById('voice');
 function bolo(s){
- t.innerText=s;speechSynthesis.cancel();
- let u=new SpeechSynthesisUtterance(s);u.lang='hi-IN';
- let v=voices[sel.value];u.pitch=v.pitch;u.rate=v.rate;
- let list=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('hi')||x.lang.startsWith('en-IN'));
- if(list.length)u.voice=list[sel.value%list.length];
- speechSynthesis.speak(u);
+  t.innerText=s;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(s);
+  u.lang='hi-IN';
+  u.pitch=parseFloat(sel.value);
+  speechSynthesis.speak(u);
 }
-sel.onchange=()=>{localStorage.setItem('voice',sel.value);bolo('Hello '+naam+' sir, main hu '+sel.options[sel.selectedIndex].text)};
-document.getElementById('nameBtn').onclick=()=>{
- let n=prompt('Apna naam likho',naam);
- if(n){naam=n;localStorage.setItem('naam',n);dikhao();bolo('Theek hai, ab main aapko '+naam+' sir bulaunga')}
-}
+sel.onchange=function(){bolo('Hello Dhiraj sir')};
 function samjho(c){
- c=c.toLowerCase();
- if(hai(c,'time','टाइम','समय','बजे')) bolo(naam+' sir, abhi samay hai '+new Date().toLocaleTimeString('hi-IN'));
- else if(hai(c,'date','तारीख','दिनांक','आज क्या')) bolo('Aaj hai '+new Date().toLocaleDateString('hi-IN'));
- else if(hai(c,'youtube','यूट्यूब')){bolo('YouTube khol raha hu');open('https://youtube.com')}
- else if(hai(c,'google','गूगल')){bolo('Google khol raha hu');open('https://google.com')}
- else if(hai(c,'whatsapp','व्हाट्सएप','वाट्सएप')){bolo('WhatsApp khol raha hu');open('https://wa.me')}
- else if(hai(c,'hello','हेलो','namaste','नमस्ते','हाय')) bolo('Namaste '+naam+' sir, bataiye kya karna hai');
- else if(hai(c,'mera naam','मेरा नाम')) bolo('Aapka naam '+naam+' hai sir');
- else if(hai(c,'tumhara naam','तुम्हारा नाम','tera naam','तेरा नाम')) bolo('Mera naam Jarvis hai, mujhe Dhiraj sir ne banaya hai');
- else if(hai(c,'joke','चुटकुला','जोक')) bolo('Teacher ne kaha homework kyu nahi kiya, student bola sir light chali gayi thi');
- else if(hai(c,'kaise ho','कैसे हो')) bolo('Main badhiya hu '+naam+' sir, aap bataiye');
- else bolo('Sorry '+naam+' sir, ye samajh nahi aaya, kuch aur bolo');
-document.getElementById('btn').onclick=()=>{
- let R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){bolo('Chrome browser me kholo sir');return}
- let r=new R();r.lang='hi-IN';t.innerText='Sun raha hu...';
- r.onresult=e=>samjho(e.results[0][0].transcript);
- r.onerror=()=>bolo('Sunai nahi diya, phir bolo');
- r.start();
+  c=c.toLowerCase();
+  if(c.indexOf('टाइम')>=0||c.indexOf('time')>=0||c.indexOf('समय')>=0){
+    bolo('Dhiraj sir, abhi samay hai '+new Date().toLocaleTimeString('hi-IN'));
+  }else if(c.indexOf('तारीख')>=0||c.indexOf('date')>=0){
+    bolo('Aaj hai '+new Date().toLocaleDateString('hi-IN'));
+  }else if(c.indexOf('यूट्यूब')>=0||c.indexOf('youtube')>=0){
+    bolo('YouTube khol raha hu');window.open('https://youtube.com');
+  }else if(c.indexOf('हेलो')>=0||c.indexOf('hello')>=0||c.indexOf('नमस्ते')>=0){
+    bolo('Namaste Dhiraj sir, bataiye kya karna hai');
+  }else if(c.indexOf('मेरा नाम')>=0){
+    bolo('Aapka naam Dhiraj hai sir');
+  }else if(c.indexOf('तुम्हारा नाम')>=0||c.indexOf('तेरा नाम')>=0){
+    bolo('Mera naam Jarvis hai');
+  }else if(c.indexOf('कैसे हो')>=0){
+    bolo('Main badhiya hu Dhiraj sir');
+  }else{
+    bolo('Sorry Dhiraj sir, ye samajh nahi aaya');
+  }
 }
-speechSynthesis.getVoices();dikhao();
+document.getElementById('btn').onclick=function(){
+  var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){bolo('Chrome me kholo sir');return;}
+  var r=new R();
+  r.lang='hi-IN';
+  t.innerText='Sun raha hu...';
+  r.onresult=function(e){samjho(e.results[0][0].transcript);};
+  r.onerror=function(){bolo('Sunai nahi diya, phir bolo');};
+  r.start();
+};
 </script>
 </body>
 </html>
