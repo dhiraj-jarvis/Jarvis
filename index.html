@@ -21,7 +21,7 @@ button{padding:12px 16px;border-radius:20px;background:#0ff;border:0}
 <script>
 const CHABI=AQ.Ab8RN6KN9e7N2vx8o90TzXAHfJmjavy32zxlJxbJMFECxrImNQ
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-let seekha=JSON.parse(localStorage.getItem('seekha')||'{}');
+let seekha={};
 function bol(s){
  box.innerHTML+='<p><b>Jarvis:</b> '+s+'</p>';
  box.scrollTop=box.scrollHeight;
