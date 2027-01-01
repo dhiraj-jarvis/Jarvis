@@ -33,6 +33,7 @@ async function ai(q){
   body:JSON.stringify({contents:[{parts:[{text:'Tum Jarvis ho, Dhiraj ke dost jaise chhota jawab Hindi me do: '+q}]}]})
  });
  let d=await r.json();
+ if(!r.ok)return 'Galti '+r.status+' '+JSON.stringify(d).slice(0,300);
  return d.candidates[0].content.parts[0].text;
 }
 async function jawab(q){
