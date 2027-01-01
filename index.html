@@ -4,60 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.json">
 <style>
-body{background:#000;color:#0ff;font-family:sans-serif;text-align:center;padding:20px}
-#box{height:55vh;overflow:auto;text-align:left;border:1px solid #0ff;padding:10px;border-radius:10px}
-input{width:65%;padding:12px;border-radius:20px}
-button{padding:12px 16px;border-radius:20px;background:#0ff;border:0}
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:15px}
+#chat{height:70vh;overflow:auto}
+.msg{background:#222;padding:10px;border-radius:10px;margin:8px 0;white-space:pre-wrap}
+.me{background:#005c4b;text-align:right}
+input{width:75%;padding:12px;border-radius:20px;border:none;font-size:16px}
+button{padding:12px 18px;border-radius:20px;border:none;background:#00a884;color:#fff;font-size:16px}
 </style>
 </head>
 <body>
-<h1>🤖 JARVIS</h1>
-<div id="box"></div><br>
-<input id="t" placeholder="Kuch bhi poochho...">
-<button onclick="send()">Bhejo</button>
-<button onclick="sun()">🎤</button>
+<h2>🤖 Jarvis</h2>
+<div id="chat"><div class="msg">Hello Dhiraj! Main Jarvis hu. Kuch puchho.</div></div>
+<input id="inp" placeholder="Yahan likho...">
+<button onclick="bhejo()">Bhejo</button>
 <script>
- window.onerror=function(e){box.innerHTML+='<p>Galti: '+e+'</p>'};
 const CHABI="AQ.Ab8RN6KN9e7N2vx8o90TzXAHfJmjavy32zxlJxbJMFECxrImNQ";
-let seekha={};
-function bol(s){
- box.innerHTML+='<p><b>Jarvis:</b> '+s+'</p>';
- box.scrollTop=box.scrollHeight;
- let u=new SpeechSynthesisUtterance(s);u.lang='hi-IN';speechSynthesis.speak(u);
+async function bhejo(){
+let s=document.getElementById('inp').value.trim();
+if(!s)return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg me">'+s+'</div>';
+document.getElementById('inp').value='';
+chat.innerHTML+='<div class="msg" id="wait">Soch raha hu...</div>';
+try{
+let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CHABI},body:JSON.stringify({contents:[{parts:[{text:'Tum Jarvis ho, Dhiraj ke dost. Chhota jawab Hindi me do: '+s}]}]})});
+let d=await r.json();
+let jawab=r.ok?d.candidates[0].content.parts[0].text:'Galti '+r.status+' '+JSON.stringify(d).slice(0,300);
+document.getElementById('wait').textContent=jawab;
+}catch(e){
+document.getElementById('wait').textContent='Net ki galti: '+e.message;
 }
-async function ai(q){
- if(!r.ok)return 'Galti '+r.status+' '+JSON.stringify(d).slice(0,300);
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({contents:[{parts:[{text:'Tum Jarvis ho, Dhiraj ke dost jaise chhota jawab Hindi me do: '+q}]}]})
- });
- let d=await r.json();
- if(!r.ok)return 'Galti '+r.status+' '+JSON.stringify(d).slice(0,300);
- return d.candidates[0].content.parts[0].text;
+chat.scrollTop=chat.scrollHeight;
 }
-async function jawab(q){
- let s=q.toLowerCase().trim();
- if(s.startsWith('seekho')){
-  let p=s.replace('seekho','').split('=');
-  if(p.length==2){seekha[p[0].trim()]=p[1].trim();
-  localStorage.setItem('seekha',JSON.stringify(seekha));return 'Seekh liya Dhiraj';}
- }
- if(seekha[s])return seekha[s];
- if(s.includes('time'))return 'Abhi time hai '+new Date().toLocaleTimeString('hi-IN');
- if(s.includes('youtube')){open('https://youtube.com');return 'YouTube khol diya';}
- try{return await ai(q)}catch(e){return 'Chabi galat hai ya net band hai'}
-}
-async function send(){
- let q=t.value;if(!q)return;
- box.innerHTML+='<p><b>Tum:</b> '+q+'</p>';t.value='';
- bol(await jawab(q));
-}
-function sun(){
- let r=new(window.SpeechRecognition||webkitSpeechRecognition)();
- r.lang='hi-IN';r.onresult=e=>{t.value=e.results[0][0].transcript;send()};r.start();
-}
-bol('Hello Dhiraj, ab main sab kuch bata sakta hu');
 </script>
 </body>
 </html>
